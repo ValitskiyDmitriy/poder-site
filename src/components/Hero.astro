@@ -1,0 +1,99 @@
+---
+import { useTranslations, social, STEAM_URL, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="hero-section">
+  <div class="monitor-wrapper">
+    <div class="back-shadow"></div>
+
+    <div class="monitor">
+      <div class="screen">
+        <!-- social row (renders at the bottom: .screen is column-reverse) -->
+        <div class="icons-block">
+          {
+            social.map((s) => (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                class="button-social-media1"
+                aria-label={s.name}
+              >
+                <img src={s.icon} loading="lazy" alt="" class="image-7" />
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- central card -->
+        <div class="section">
+          <div class="div-block-12">
+            <div class="header">
+              <h1 class="text" set:html={t("hero.title")} />
+            </div>
+            <div class="text-block" set:html={t("hero.subtitle")} />
+            <a
+              href={STEAM_URL}
+              target="_blank"
+              rel="noopener"
+              class="main-button-link"
+            >
+              <div class="main-text">{t("hero.cta")}</div>
+              <img src="/assets/arrow.svg" loading="lazy" alt="" class="image-8" />
+            </a>
+          </div>
+        </div>
+
+        <!-- top logo row -->
+        <div class="screen-logo">
+          <div class="left-block">
+            <img
+              src="/assets/logo-game.svg"
+              loading="lazy"
+              alt=""
+              class="button-social-media"
+            />
+            <div class="text-game" set:html={t("hero.tagline")} />
+          </div>
+
+          <div class="center-block">
+            <img
+              src="/assets/logo.svg"
+              loading="lazy"
+              alt="PODER"
+              class="main-logo"
+            />
+            <div class="logo-glow"></div>
+          </div>
+
+          <div class="right-block">
+            <div class="text-studio" set:html={t("hero.studio")} />
+            <img
+              src="/assets/logo-studio.svg"
+              loading="lazy"
+              alt="107 Games"
+              class="logo-studio"
+            />
+          </div>
+        </div>
+
+        <!-- character lineup -->
+        <div class="images-hero">
+          <img src="/assets/characters/ex-military.svg" loading="lazy" alt="" class="ex-military" />
+          <img src="/assets/characters/public-activist.svg" loading="lazy" alt="" class="public-activist" />
+          <img src="/assets/characters/businessman.svg" loading="lazy" alt="" class="businessman" />
+          <img src="/assets/characters/leader-pcc.svg" loading="lazy" alt="" class="leader-pcc" />
+          <img src="/assets/characters/doctor.svg" loading="lazy" alt="" class="doctor" />
+        </div>
+      </div>
+    </div>
+
+    <div class="monitor-stand"></div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+.env
+.env.production
+.vercel
+.netlify
+
+# Reference-only archive of the original Webflow export.
+old_site/
+
+# Local-only Claude Code settings (per-machine permissions).
+.claude/settings.local.json
