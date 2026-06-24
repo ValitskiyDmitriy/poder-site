@@ -1,0 +1,16 @@
+<svg width="1485.0" height="818.0" viewBox="0 0 1485.0 818.0" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="brick" patternUnits="userSpaceOnUse" width="148.5" height="81.8">
+      <!-- bevel shadows (behind) -->
+      <rect x="1.51" y="1.5" width="143.94" height="36.34" rx="3.03" fill="#7B331E"/>
+      <rect x="-72.74" y="42.4" width="143.94" height="36.34" rx="3.03" fill="#7B331E"/>
+      <rect x="75.76" y="42.4" width="143.94" height="36.34" rx="3.03" fill="#7B331E"/>
+      <!-- brick faces (front) -->
+      <rect x="0" y="0" width="143.94" height="36.34" rx="3.03" fill="#BC5131"/>
+      <rect x="-74.25" y="40.9" width="143.94" height="36.34" rx="3.03" fill="#BC5131"/>
+      <rect x="74.25" y="40.9" width="143.94" height="36.34" rx="3.03" fill="#BC5131"/>
+    </pattern>
+  </defs>
+  <rect width="1485.0" height="818.0" fill="#1D1D1B"/>
+  <rect width="1485.0" height="818.0" fill="url(#brick)"/>
+</svg>

@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import PressKit from "../../components/PressKit.astro";
+import "../../styles/press-kit.css";
+import { useTranslations } from "../../i18n/ui";
+
+const lang = "en" as const;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} title={t("press.meta.title")} description={t("press.meta.description")}>
+  <PressKit lang={lang} />
+</Base>

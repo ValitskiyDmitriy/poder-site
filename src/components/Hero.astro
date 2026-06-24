@@ -1,11 +1,13 @@
 ---
-import { useTranslations, social, STEAM_URL, type Lang } from "../i18n/ui";
+import { useTranslations, social, STEAM_URL, pressKitUrl, type Lang } from "../i18n/ui";
+import LangSwitcher from "./LangSwitcher.astro";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const pressHref = pressKitUrl(lang);
 ---
 
 <section class="hero-section">
@@ -96,4 +98,9 @@ const t = useTranslations(lang);
 
     <div class="monitor-stand"></div>
   </div>
+
+  <div class="hero-lang">
+    <LangSwitcher lang={lang} route="home" />
+  </div>
+  <a href={pressHref} class="press-link">{t("hero.press")}</a>
 </section>

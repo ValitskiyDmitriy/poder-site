@@ -1,0 +1,240 @@
+---
+import {
+  useTranslations,
+  social,
+  STEAM_URL,
+  PRESS_CONTACT_EMAIL,
+  PRESS_DOWNLOADS,
+  PRESS_TRAILER_EMBED_URL,
+  PRESS_TRAILER_MP4,
+  pressFeatures,
+  pressScreenshots,
+  pressArts,
+  pressLogos,
+  pressTeam,
+  localePath,
+  type Lang,
+} from "../i18n/ui";
+import LangSwitcher from "./LangSwitcher.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const features = pressFeatures[lang] ?? pressFeatures["en"];
+const backHref = localePath(lang);
+---
+
+<section class="press">
+  <div class="press__shell">
+    <header class="press__head">
+      <div class="press__head-bar">
+        <a href={backHref} class="press__back">{t("press.back")}</a>
+        <LangSwitcher lang={lang} route="press-kit" />
+      </div>
+      <p class="press__eyebrow">{t("press.hero.eyebrow")}</p>
+      <h1 class="press__title">{t("press.hero.title")}</h1>
+      <p class="press__subtitle">{t("press.hero.subtitle")}</p>
+    </header>
+
+    <div class="press__grid">
+      <aside class="press__aside">
+        <div class="press__card">
+          <div class="press__card-head">{t("press.factsheet.title")}</div>
+          <dl class="press__facts">
+            <dt>{t("press.factsheet.developer")}</dt>
+            <dd>107 Games</dd>
+            <dt>{t("press.factsheet.location")}</dt>
+            <dd>{t("press.factsheet.locationValue")}</dd>
+            <dt>{t("press.factsheet.platforms")}</dt>
+            <dd>{t("press.factsheet.platformsValue")}</dd>
+            <dt>{t("press.factsheet.release")}</dt>
+            <dd>{t("press.factsheet.releaseValue")}</dd>
+            <dt>{t("press.factsheet.price")}</dt>
+            <dd>{t("press.factsheet.priceValue")}</dd>
+            <dt>{t("press.factsheet.genre")}</dt>
+            <dd>{t("press.factsheet.genreValue")}</dd>
+            <dt>{t("press.factsheet.languages")}</dt>
+            <dd>{t("press.factsheet.languagesValue")}</dd>
+            <dt>{t("press.factsheet.website")}</dt>
+            <dd><a href="/">poder.gg</a></dd>
+            <dt>Steam</dt>
+            <dd>
+              <a href={STEAM_URL} target="_blank" rel="noopener">
+                store.steampowered.com
+              </a>
+            </dd>
+          </dl>
+        </div>
+
+        <div class="press__card">
+          <div class="press__card-head">{t("press.downloads.title")}</div>
+          <div class="press__dl">
+            <a href={PRESS_DOWNLOADS.all} download class="press__btn">
+              {t("press.downloads.all")}
+            </a>
+            <p class="press__dl-note">{t("press.downloads.note")}</p>
+          </div>
+        </div>
+
+        <div class="press__card">
+          <div class="press__card-head">{t("press.contact.title")}</div>
+          <p class="press__contact-email">
+            <a href={`mailto:${PRESS_CONTACT_EMAIL}`}>{PRESS_CONTACT_EMAIL}</a>
+          </p>
+          <p class="press__contact-note">{t("press.contact.note")}</p>
+          <ul class="press__social">
+            {
+              social.map((s) => (
+                <li>
+                  <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                    <img src={s.icon} loading="lazy" alt="" />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+
+      <main class="press__main">
+        <section class="press__section" id="about">
+          <h2>{t("press.about.title")}</h2>
+          <p set:html={t("press.about.body")} />
+        </section>
+
+        <section class="press__section" id="history">
+          <h2>{t("press.history.title")}</h2>
+          <p set:html={t("press.history.body")} />
+        </section>
+
+        <section class="press__section" id="features">
+          <h2>{t("press.features.title")}</h2>
+          <ul class="press__features">
+            {features.map((f) => <li>{f}</li>)}
+          </ul>
+        </section>
+
+        <section class="press__section" id="trailer">
+          <h2>{t("press.videos.title")}</h2>
+          {
+            PRESS_TRAILER_EMBED_URL ? (
+              <>
+                <div class="press__video">
+                  <iframe
+                    src={PRESS_TRAILER_EMBED_URL}
+                    title="PODER trailer"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  />
+                </div>
+                {PRESS_TRAILER_MP4 && (
+                  <p class="press__hint press__trailer-dl">
+                    <a href={PRESS_TRAILER_MP4} download>
+                      {t("press.videos.download")}
+                    </a>
+                  </p>
+                )}
+              </>
+            ) : (
+              <div class="press__video press__video--empty">
+                <span>{t("press.videos.placeholder")}</span>
+              </div>
+            )
+          }
+        </section>
+
+        <section class="press__section" id="screenshots">
+          <h2>{t("press.screenshots.title")}</h2>
+          <div class="press__grid-imgs">
+            {
+              pressScreenshots.map((s) => (
+                <a href={s.src} target="_blank" rel="noopener" class="press__thumb" download>
+                  <img src={s.src} loading="lazy" alt={s.alt} />
+                </a>
+              ))
+            }
+          </div>
+          <p class="press__hint">{t("press.screenshots.note")}</p>
+        </section>
+
+        <section class="press__section" id="arts">
+          <h2>{t("press.arts.title")}</h2>
+          <div class="press__grid-imgs press__grid-imgs--arts">
+            {
+              pressArts.map((a) => (
+                <a href={a.src} target="_blank" rel="noopener" class="press__thumb" download>
+                  <img src={a.src} loading="lazy" alt={a.label} />
+                  <span class="press__thumb-label">{a.label}</span>
+                </a>
+              ))
+            }
+          </div>
+          <p class="press__hint">{t("press.arts.note")}</p>
+        </section>
+
+        <section class="press__section" id="logos">
+          <h2>{t("press.logos.title")}</h2>
+          <div class="press__logos">
+            {
+              pressLogos.map((l) => (
+                <div class="press__logo-tile">
+                  <div class="press__logo-preview">
+                    <img src={l.svg} loading="lazy" alt={l.label} />
+                  </div>
+                  <div class="press__logo-meta">
+                    <span class="press__logo-name">{l.label}</span>
+                    <div class="press__logo-actions">
+                      <a href={l.png} download class="press__pill">
+                        {t("press.logos.png")}
+                      </a>
+                      <a href={l.svg} download class="press__pill press__pill--accent">
+                        {t("press.logos.svg")}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <p class="press__hint">{t("press.logos.note")}</p>
+        </section>
+
+        <section class="press__section" id="team">
+          <h2>{t("press.team.title")}</h2>
+          <p>{t("press.team.body")}</p>
+          <div class="press__team">
+            {
+              pressTeam.map((m) => (
+                <div class="press__member">
+                  <img
+                    src={m.photo}
+                    loading="lazy"
+                    alt={m.name}
+                    class="press__member-photo"
+                  />
+                  <div class="press__member-body">
+                    <p class="press__member-name">{m.name}</p>
+                    <p class="press__member-role">{t(m.roleKey)}</p>
+                    {m.linkedIn && (
+                      <a
+                        href={m.linkedIn}
+                        target="_blank"
+                        rel="noopener"
+                        class="press__member-link"
+                      >
+                        {t("press.team.linkedIn")}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</section>

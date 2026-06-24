@@ -59,15 +59,89 @@ a {
 
 /* ---------- hero shell ---------- */
 .hero-section {
-  background-image: url("/assets/back01.svg");
-  background-position: 50%;
-  background-size: cover;
+  background-color: var(--c-bg);
+  background-image: url("/assets/Page_Background_Tileable.svg");
+  background-repeat: repeat;
+  background-size: 742.5px 409px;
   justify-content: center;
   place-items: center stretch;
   width: 100%;
   display: flex;
   position: relative;
   overflow: hidden;
+}
+
+/* ---------- corner press link ---------- */
+.press-link {
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  z-index: 100;
+  color: var(--c-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.press-link:hover {
+  opacity: 1;
+  color: var(--c-glow);
+}
+
+/* ---------- language switcher ---------- */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.lang-switcher__item {
+  color: var(--c-text);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.lang-switcher__item:hover {
+  opacity: 1;
+}
+.lang-switcher__item.is-current {
+  opacity: 1;
+  color: var(--c-glow);
+  pointer-events: none;
+}
+
+/* Corner placement on the landing hero. */
+.hero-lang {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+  z-index: 100;
+}
+
+@media (max-width: 479px) {
+  .press-link {
+    bottom: 8px;
+    right: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  .hero-lang {
+    bottom: 8px;
+    left: 10px;
+  }
+  .lang-switcher {
+    gap: 10px;
+  }
+  .lang-switcher__item {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
 }
 
 .monitor-wrapper {

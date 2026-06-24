@@ -1,0 +1,33 @@
+---
+import { languages, languageShort, langUrl, switcherLanguages, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  route: "home" | "press-kit";
+}
+const { lang, route } = Astro.props;
+
+const items = switcherLanguages.map((code) => ({
+  code,
+  href: langUrl(code, route),
+  label: languageShort[code],
+  fullLabel: languages[code],
+  isCurrent: code === lang,
+}));
+---
+
+<nav class="lang-switcher" aria-label="Language">
+  {
+    items.map((i) => (
+      <a
+        href={i.href}
+        class={`lang-switcher__item ${i.isCurrent ? "is-current" : ""}`}
+        aria-current={i.isCurrent ? "page" : undefined}
+        hreflang={i.code}
+        title={i.fullLabel}
+      >
+        {i.label}
+      </a>
+    ))
+  }
+</nav>
