@@ -90,7 +90,7 @@ export const ui = {
     "press.team.aleksandra.role": "Fundadora · Design, conteúdo",
     "press.team.dmitriy.role": "Fundador · Dev & ops",
     "press.team.linkedIn": "LinkedIn →",
-    "press.videos.download": "Baixar trailer (.mp4)",
+    "press.videos.download": "Baixar trailer .mp4 (Google Drive) ↗",
   },
   en: {
     "meta.title": "PODER — new strategy game | 107 Games",
@@ -157,7 +157,7 @@ export const ui = {
     "press.team.aleksandra.role": "Founder · Design, content",
     "press.team.dmitriy.role": "Founder · Dev & ops",
     "press.team.linkedIn": "LinkedIn →",
-    "press.videos.download": "Download trailer (.mp4)",
+    "press.videos.download": "Download trailer .mp4 (Google Drive) ↗",
   },
   es: {
     "meta.title": "PODER — nuevo juego de estrategia | 107 Games",
@@ -215,8 +215,8 @@ export const PRESS_DOWNLOADS = {
 
 // YouTube embed URL — empty string falls back to the placeholder card.
 export const PRESS_TRAILER_EMBED_URL = "https://www.youtube.com/embed/Zwo6-n0aA7g";
-// Local mp4 download for press (right-click-save or direct link).
-export const PRESS_TRAILER_MP4 = "/assets/press-kit/trailer/PODER - Announcement Trailer.mp4";
+// External mp4 (Google Drive — Cloudflare Pages caps single assets at 25 MB).
+export const PRESS_TRAILER_MP4 = "https://drive.google.com/file/d/15S3tv-BUE2zQ6jAa8CZ31kDlljRQV_UQ/view?usp=sharing";
 
 // Localized bullet list under the Features section.
 export const pressFeatures: Record<Lang, readonly string[]> = {
